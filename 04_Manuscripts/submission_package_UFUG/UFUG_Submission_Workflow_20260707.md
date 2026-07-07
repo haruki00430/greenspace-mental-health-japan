@@ -73,6 +73,9 @@
 
 | 項目 | 記録 |
 |------|------|
-| 投稿日時 | |
-| Manuscript ID | |
-| 判定 | |
+| 投稿日時 | **2026-07-07 14:05 (JST)** |
+| 受付確認メール | **2026-07-07 14:12 (JST)** |
+| Manuscript ID | **UFUG-D-26-02094**（14:12 JST） |
+| 初期担当（Ingest） | NSE INGEST Dr Wendy Chen（14:13 JST） |
+| 判定 | **With Editor**（Status date: 2026-07-07） |
+| Gmail 証跡 | `submission_package_UFUG/Gmail - Confirming submission ...` 他2通 |

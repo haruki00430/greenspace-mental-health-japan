@@ -15,15 +15,15 @@
 
 This repository contains the analysis code and result outputs for the study:
 
-> Saito H, Ohira T. "Not All Environmental Indicators Travel: Lessons from Greenspace and Mental Health Service Use in Japan." *Urban Forestry & Urban Greening* (Elsevier). [Submission prepared 2026-07-07; not yet submitted]
+> Saito H, Ohira T. "Not All Environmental Indicators Travel: Lessons from Greenspace and Mental Health Service Use in Japan." *Urban Forestry & Urban Greening* (Elsevier). [Submitted 2026-07-07; **UFUG-D-26-02094**; status: **With Editor**]
 
-**Submission history (same manuscript, no peer review to date):**
+**Submission history (same manuscript):**
 
 | # | Journal | Date | Result |
 |---|---------|------|--------|
 | 1 | *Community Mental Health Journal* | 2026-06-27 | Desk reject |
 | 2 | *International Journal of Environmental Health Research* (CIJE-2026-0598) | 2026-06-28 → 2026-07-06 | Desk reject |
-| 3 | *Urban Forestry & Urban Greening* | 2026-07-07 | **Package ready** |
+| 3 | *Urban Forestry & Urban Greening* (**UFUG-D-26-02094**) | 2026-07-07 | **With Editor** |
 
 We examined whether **prefecture-level greenspace coverage** predicts **psychiatric medication prescription rates** across all 47 Japanese prefectures using spatial ecological methods and NDB Open Data No.10 (FY 2023).
 
@@ -176,7 +176,7 @@ If you use this code or data, please cite:
 
 ```
 Saito H, Ohira T. Not All Environmental Indicators Travel: Lessons from Greenspace and
-Mental Health Service Use in Japan. Urban Forestry & Urban Greening. [Submission prepared 2026-07-07].
+Mental Health Service Use in Japan. Urban Forestry & Urban Greening. [Submitted 2026-07-07].
 ```
 
 Or use the Zenodo DOI (see [`CITATION.cff`](CITATION.cff)):  
@@ -229,4 +229,4 @@ ORCID: [0000-0003-4532-7165](https://orcid.org/0000-0003-4532-7165)
 
 ---
 
-*Last updated: 2026-07-07*
+*Last updated: 2026-07-07 (UFUG-D-26-02094; Editorial Manager: With Editor)*
