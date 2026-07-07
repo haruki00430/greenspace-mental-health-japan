@@ -13,10 +13,10 @@ import zipfile
 from pathlib import Path
 
 from docx import Document
-from docx.enum.text import WD_LINE_SPACING
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from docx.shared import Pt
+from docx.shared import Pt, RGBColor
 
 ROOT = Path(__file__).parent
 PKG = ROOT / "submission_package_UFUG"
@@ -48,6 +48,93 @@ FIGURE_MAP = {
     "Fig2.png": "choropleth_prescription.png",
     "Fig3.png": "lisa_map_prescription.png",
 }
+
+FONT_NAME = "Times New Roman"
+FONT_BLACK = RGBColor(0, 0, 0)
+ISO_DATE_RE = re.compile(r"^20\d{2}-\d{2}-\d{2}$")
+
+
+def _delete_paragraph(paragraph) -> None:
+    """段落をドキュメントから削除する。"""
+    element = paragraph._element
+    parent = element.getparent()
+    if parent is not None:
+        parent.remove(element)
+
+
+def _set_run_font_black_tnr(run, *, size_pt: float | None = 12, bold: bool | None = None) -> None:
+    """Run を Times New Roman・黒に統一し、テーマ色を除去する。"""
+    run.font.name = FONT_NAME
+    run.font.color.rgb = FONT_BLACK
+    if size_pt is not None:
+        run.font.size = Pt(size_pt)
+    if bold is not None:
+        run.bold = bold
+
+    r_pr = run._element.get_or_add_rPr()
+    r_fonts = r_pr.find(qn("w:rFonts"))
+    if r_fonts is not None:
+        for attr in list(r_fonts.attrib):
+            if "theme" in attr.lower():
+                del r_fonts.attrib[attr]
+        r_fonts.set(qn("w:ascii"), FONT_NAME)
+        r_fonts.set(qn("w:hAnsi"), FONT_NAME)
+
+    color = r_pr.find(qn("w:color"))
+    if color is not None:
+        for attr in list(color.attrib):
+            if "theme" in attr.lower():
+                del color.attrib[attr]
+        color.set(qn("w:val"), "000000")
+
+
+def _normalize_paragraph_fonts(paragraph, *, size_pt: float = 12, bold: bool = False) -> None:
+    """段落内の全 Run を Times New Roman・黒に統一する。"""
+    if not paragraph.runs:
+        paragraph.add_run(paragraph.text)
+    for run in paragraph.runs:
+        _set_run_font_black_tnr(run, size_pt=size_pt, bold=bold)
+
+
+def _normalize_style_fonts(doc: Document) -> None:
+    """文書スタイルのフォント・色を Times New Roman・黒に設定する。"""
+    for style_name in ("Normal", "Title", "Date", "Heading 1", "Heading 2", "Heading 3"):
+        try:
+            style = doc.styles[style_name]
+        except KeyError:
+            continue
+        style.font.name = FONT_NAME
+        style.font.color.rgb = FONT_BLACK
+
+
+def remove_quarto_date_paragraph(doc: Document) -> None:
+    """Quarto が挿入する Date 段落（YYYY-MM-DD）を削除する。"""
+    for para in list(doc.paragraphs):
+        style_name = para.style.name if para.style else ""
+        text = para.text.strip()
+        if style_name == "Date" or ISO_DATE_RE.fullmatch(text):
+            _delete_paragraph(para)
+
+
+def normalize_manuscript_typography(doc: Document) -> None:
+    """タイトル・見出し・本文を Times New Roman・黒に統一する（Elsevier 投稿体裁）。"""
+    _normalize_style_fonts(doc)
+
+    for para in doc.paragraphs:
+        style_name = para.style.name if para.style else ""
+        if style_name == "Title":
+            para.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            _normalize_paragraph_fonts(para, size_pt=14, bold=True)
+        elif style_name.startswith("Heading"):
+            _normalize_paragraph_fonts(para, size_pt=12, bold=True)
+        else:
+            _normalize_paragraph_fonts(para, size_pt=12, bold=False)
+
+    for table in doc.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                for para in cell.paragraphs:
+                    _normalize_paragraph_fonts(para, size_pt=12, bold=False)
 
 
 def sanitize_docx_package(path: Path) -> None:
@@ -195,10 +282,12 @@ def format_anonymous_manuscript(src: Path, dest: Path) -> None:
     """匿名原稿 DOCX を UFUG 規定に合わせて整形する。"""
     doc = Document(str(src))
     remove_embedded_images(doc)
+    remove_quarto_date_paragraph(doc)
     fix_table3_formatting(doc)
     apply_double_spacing(doc)
     enable_line_numbering(doc)
     _set_default_style(doc)
+    normalize_manuscript_typography(doc)
     dest.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(dest))
     sanitize_docx_package(dest)
