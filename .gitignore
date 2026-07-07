@@ -54,6 +54,8 @@ data/processed/*_corrected.*
 
 # ===== 論文投稿パッケージ（著者情報・匿名版DOCX含む）=====
 04_Manuscripts/submission_package_CMHJ/
+04_Manuscripts/submission_package_UFUG/*
+!04_Manuscripts/submission_package_UFUG/*.md
 04_Manuscripts/*.docx
 04_Manuscripts/replace_figures_in_docx.py
 # 投稿前ドラフト（執筆履歴）

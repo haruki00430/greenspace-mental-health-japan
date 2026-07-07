@@ -26,7 +26,7 @@ def replace_doi(text: str) -> str:
 
 
 def fix_docx(path: Path) -> int:
-    doc = Document(path)
+    doc = Document(str(path))
     changes = 0
     for para in doc.paragraphs:
         new_text = replace_doi(para.text)
@@ -41,7 +41,7 @@ def fix_docx(path: Path) -> int:
                     cell.text = new_text
                     changes += 1
     if changes:
-        doc.save(path)
+        doc.save(str(path))
     return changes
 
 

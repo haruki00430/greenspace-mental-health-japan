@@ -23,7 +23,12 @@ def sanitize_docx_package(path: Path) -> None:
 
     core = files["docProps/core.xml"].decode("utf-8")
     for tag in ("dc:creator", "cp:lastModifiedBy", "dc:title", "dc:subject"):
-        core = re.sub(rf"<{tag}[^>]*>.*?</{tag}>", f"<{tag}/>", core, flags=re.DOTALL)
+        core = re.sub(
+            rf"<{tag}[^>]*>.*?</{tag}>",
+            f"<{tag}/>",
+            core,
+            flags=re.DOTALL,
+        )
     files["docProps/core.xml"] = core.encode("utf-8")
 
     drop = {

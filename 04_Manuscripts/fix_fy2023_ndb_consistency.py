@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """NDB 第10回＝FY 2023 への年度表記一括修正（DOCX）。"""
 
+# flake8: noqa: E501
+
 import re
 import zipfile
 from pathlib import Path

@@ -15,7 +15,15 @@
 
 This repository contains the analysis code and result outputs for the study:
 
-> Saito H, Ohira T. "Not All Environmental Indicators Travel: Lessons from Greenspace and Mental Health Service Use in Japan." *International Journal of Environmental Health Research*. [Submitted 2026-06-28; previously declined without peer review at *Community Mental Health Journal*, 2026-06-28]
+> Saito H, Ohira T. "Not All Environmental Indicators Travel: Lessons from Greenspace and Mental Health Service Use in Japan." *Urban Forestry & Urban Greening* (Elsevier). [Submission prepared 2026-07-07; not yet submitted]
+
+**Submission history (same manuscript, no peer review to date):**
+
+| # | Journal | Date | Result |
+|---|---------|------|--------|
+| 1 | *Community Mental Health Journal* | 2026-06-27 | Desk reject |
+| 2 | *International Journal of Environmental Health Research* (CIJE-2026-0598) | 2026-06-28 → 2026-07-06 | Desk reject |
+| 3 | *Urban Forestry & Urban Greening* | 2026-07-07 | **Package ready** |
 
 We examined whether **prefecture-level greenspace coverage** predicts **psychiatric medication prescription rates** across all 47 Japanese prefectures using spatial ecological methods and NDB Open Data No.10 (FY 2023).
 
@@ -86,10 +94,13 @@ NDB_XXX_greenspace_mental_health/
 │       ├── sensitivity_analysis_results.txt
 │       └── stratified_analysis_results.txt
 ├── 04_Manuscripts/
-│   ├── Manuscript_IJEHR.qmd           # Quarto source (CSE format, IJEHR submission)
-│   ├── Manuscript_CMHJ.qmd           # Prior CMHJ submission source (APA)
-│   ├── references.bib                # BibTeX references
-│   └── apa.csl                       # APA 7th edition citation style
+│   ├── Manuscript_UFUG.qmd            # Quarto source (Vancouver; current submission)
+│   ├── Manuscript_IJEHR.qmd           # Quarto source (CSE; prior IJEHR submission)
+│   ├── Manuscript_CMHJ.qmd            # Prior CMHJ submission source (APA)
+│   ├── prepare_submission_UFUG.py     # UFUG submission package builder
+│   ├── references.bib                 # BibTeX references
+│   ├── vancouver.csl                  # Vancouver citation style (UFUG / Elsevier)
+│   └── apa.csl                        # APA 7th edition citation style
 └── docs/                             # Research protocol and progress reports
 ```
 
@@ -139,11 +150,13 @@ python 03_Analysis/scripts/08_sensitivity_and_stratified_analysis.py
 python 03_Analysis/scripts/create_figures.py
 ```
 
-### 4. Manuscript Rendering (requires Quarto and apa.csl)
+### 4. Manuscript Rendering (requires Quarto)
 
 ```bash
 cd 04_Manuscripts
-quarto render Manuscript_IJEHR.qmd --to docx
+quarto render Manuscript_UFUG.qmd --to docx
+quarto render Supplementary_Tables_UFUG.qmd --to docx
+python prepare_submission_UFUG.py
 ```
 
 ---
@@ -163,11 +176,11 @@ If you use this code or data, please cite:
 
 ```
 Saito H, Ohira T. Not All Environmental Indicators Travel: Lessons from Greenspace and
-Mental Health Service Use in Japan. International Journal of Environmental Health Research. [Submitted 2026].
+Mental Health Service Use in Japan. Urban Forestry & Urban Greening. [Submission prepared 2026-07-07].
 ```
 
 Or use the Zenodo DOI (see [`CITATION.cff`](CITATION.cff)):  
-`https://doi.org/10.5281/zenodo.20986298` (release v1.0.3)
+`https://doi.org/10.5281/zenodo.20986298` (release v1.0.3; analysis unchanged)
 
 ---
 
@@ -216,4 +229,4 @@ ORCID: [0000-0003-4532-7165](https://orcid.org/0000-0003-4532-7165)
 
 ---
 
-*Last updated: 2026-06-28*
+*Last updated: 2026-07-07*

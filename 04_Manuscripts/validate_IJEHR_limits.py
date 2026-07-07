@@ -22,7 +22,10 @@ main = qmd[intro:ack]
 
 print("=== IJEHR Limit Check ===")
 print(f"Abstract words: {count_words(abstract)} (limit: 200)")
-print(f"Main text words (Intro-Conclusions): {count_words(main)} (limit: 3500)")
+print(
+    f"Main text words (Intro-Conclusions): "
+    f"{count_words(main)} (limit: 3500)"
+)
 
 kw = re.search(r"\*\*Keywords:\*\* (.+)", qmd).group(1)
 kws = [k.strip() for k in kw.split(";")]

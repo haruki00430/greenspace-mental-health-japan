@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """IJEHR DOCX 修正後のクリーンアップ（残存段落・誤置換の修正）。"""
 
+# flake8: noqa: E501
+
 import re
 import zipfile
 from copy import deepcopy

@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """IJEHR 投稿用 DOCX を submission_package_IJEHR に配置する。"""
 
+# flake8: noqa: E501
+
 import re
 import shutil
 import zipfile

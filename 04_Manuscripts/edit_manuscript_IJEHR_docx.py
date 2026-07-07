@@ -1,6 +1,9 @@
 # -*- coding: utf-8 -*-
 """Not_All_Environmental_Indicators_Travel_20260627.docx を IJEHR 投稿用に直接修正する。"""
 
+# 英語長文・DOCX 置換文が多いため行長制限を緩和
+# flake8: noqa: E501
+
 from __future__ import annotations
 
 import re
@@ -8,10 +11,12 @@ import shutil
 import zipfile
 from copy import deepcopy
 from pathlib import Path
+from typing import cast
 
 from docx import Document
-from docx.oxml.ns import qn
+from docx.document import Document as DocxDocument
 from docx.shared import Pt
+from docx.styles.style import _ParagraphStyle
 
 ROOT = Path(__file__).parent
 SRC = ROOT / "Not_All_Environmental_Indicators_Travel_20260627.docx"
@@ -199,14 +204,14 @@ def delete_table(table) -> None:
     element.getparent().remove(element)
 
 
-def find_paragraph(doc: Document, predicate) -> int | None:
+def find_paragraph(doc: DocxDocument, predicate) -> int | None:
     for i, para in enumerate(doc.paragraphs):
         if predicate(para):
             return i
     return None
 
 
-def replace_in_paragraphs(doc: Document, old: str, new: str) -> int:
+def replace_in_paragraphs(doc: DocxDocument, old: str, new: str) -> int:
     count = 0
     for para in doc.paragraphs:
         if old in para.text:
@@ -227,7 +232,7 @@ def insert_paragraph_after(paragraph, text: str, style: str | None = None):
     return new_para
 
 
-def edit_main_manuscript(doc: Document) -> None:
+def edit_main_manuscript(doc: DocxDocument) -> None:
     # --- Title page ---
     set_para_text(doc.paragraphs[1], TITLE_PAGE_LINES[0])
     set_para_text(doc.paragraphs[2], TITLE_PAGE_LINES[1])
@@ -397,7 +402,7 @@ def fix_table3_aic_emphasis(tbl) -> None:
         break
 
 
-def fix_table3_significance(doc: Document) -> None:
+def fix_table3_significance(doc: DocxDocument) -> None:
     """Table 3: QMD→DOCX 変換で化けた凡例を正し、表内はインライン * を維持する。"""
     for i, para in enumerate(doc.paragraphs):
         if para.text.strip().startswith("Table 3. Spatial Regression"):
@@ -414,7 +419,7 @@ def fix_table3_significance(doc: Document) -> None:
     if len(doc.tables) < 3 or not SRC.exists():
         return
 
-    base_doc = Document(SRC)
+    base_doc = Document(str(SRC))
     if len(base_doc.tables) >= 4:
         src_tbl = base_doc.tables[3]
         dst_tbl = doc.tables[2]
@@ -426,14 +431,14 @@ def fix_table3_significance(doc: Document) -> None:
             fix_table3_aic_emphasis(dst_tbl)
 
 
-def build_supplementary_docx(main_doc: Document) -> None:
+def build_supplementary_docx(main_doc: DocxDocument) -> None:
     """主原稿から除去した表 2 件で Supplementary DOCX を生成する。"""
     # 元 DOCX から correlation / stratified 表を再取得
-    src_doc = Document(SRC)
+    src_doc = Document(str(SRC))
     supp = Document()
-    style = supp.styles["Normal"]
-    style.font.name = "Times New Roman"
-    style.font.size = Pt(12)
+    normal_style = cast(_ParagraphStyle, supp.styles["Normal"])
+    normal_style.font.name = "Times New Roman"
+    normal_style.font.size = Pt(12)
 
     supp.add_heading("Supplementary Material", level=1)
     supp.add_paragraph(
@@ -480,7 +485,7 @@ def build_supplementary_docx(main_doc: Document) -> None:
     )
 
     SUPP_OUT.parent.mkdir(parents=True, exist_ok=True)
-    supp.save(SUPP_OUT)
+    supp.save(str(SUPP_OUT))
     sanitize_docx_package(SUPP_OUT)
 
 
@@ -491,9 +496,9 @@ def main() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(SRC, OUT)
 
-    doc = Document(OUT)
+    doc = Document(str(OUT))
     edit_main_manuscript(doc)
-    doc.save(OUT)
+    doc.save(str(OUT))
     sanitize_docx_package(OUT)
 
     build_supplementary_docx(doc)

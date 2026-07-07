@@ -69,11 +69,14 @@ Bundle everything needed to:
 
 | Path | Description |
 |------|-------------|
-| `04_Manuscripts/Manuscript_IJEHR.qmd` | Quarto source (CSE format; IJEHR submission) |
+| `04_Manuscripts/Manuscript_UFUG.qmd` | Quarto source (Vancouver; UFUG submission) |
+| `04_Manuscripts/Supplementary_Tables_UFUG.qmd` | Supplementary tables (UFUG) |
+| `04_Manuscripts/Manuscript_IJEHR.qmd` | Quarto source (CSE format; prior IJEHR submission) |
 | `04_Manuscripts/Manuscript_CMHJ.qmd` | Quarto source (APA format; prior CMHJ submission) |
 | `04_Manuscripts/references.bib` | BibTeX references |
 | `04_Manuscripts/apa.csl` | APA 7th edition citation style |
 | `04_Manuscripts/cse.csl` | CSE citation style (IJEHR) |
+| `04_Manuscripts/vancouver.csl` | Vancouver citation style (UFUG / Elsevier) |
 
 ---
 
@@ -85,6 +88,7 @@ Bundle everything needed to:
 | `data/interim/` | Intermediate files; large; regenerable |
 | `04_Manuscripts/submission_package_CMHJ/` | Author identity info (TitlePage, CoverLetter) |
 | `04_Manuscripts/submission_package_IJEHR/` | Author identity info (TitlePage, CoverLetter, anonymous DOCX) |
+| `04_Manuscripts/submission_package_UFUG/` | Author identity info (TitlePage, CoverLetter, anonymous DOCX) |
 | `04_Manuscripts/*.docx` | Submission DOCXs; not required for reproduction |
 | `git_names.txt`, `git_push_error.txt` | Internal debug files |
 | `*.pyc`, `__pycache__/`, `.venv/` | Python build artifacts |
@@ -103,7 +107,7 @@ After GitHub Release triggers Zenodo archival, edit the Zenodo record:
 | **Keywords** | greenspace; mental health; psychiatric medication; spatial epidemiology; proxy validation; NDB Open Data; Japan |
 | **License** | Creative Commons Attribution 4.0 International |
 | **Communities** | `zenodo` |
-| **Related identifiers** | Published IJEHR article DOI (add after acceptance) |
+| **Related identifiers** | Published UFUG article DOI (add after acceptance) |
 | **Method** | Spatial Durbin Model, Global Moran's I, LISA |
 | **Notes** | Prefecture-level aggregate data only (N = 47). NDB raw data not included; see DATA_SOURCES.md. |
 
@@ -122,12 +126,20 @@ Then re-render and submit final DOCX to the journal.
 
 ---
 
-## 6. v1.0.3 changelog / 変更点
+## 6. Changelog / 変更点
+
+### v1.0.3 (2026-06-28) — Zenodo archival release
 
 - Correct NDB Open Data No.10 to **FY 2023** (fiscal year 2023) in README, `CITATION.cff`, and manuscript sources
 - Add IJEHR submission package (`Manuscript_IJEHR.qmd`, `submission_package_IJEHR/`)
 - Update journal target: *International Journal of Environmental Health Research* (submitted 2026-06-28)
 
+### main branch (2026-07-07) — UFUG submission prep (no new Zenodo release)
+
+- Add `Manuscript_UFUG.qmd`, `Supplementary_Tables_UFUG.qmd`, UFUG package builder and validators
+- Third submission to *Urban Forestry & Urban Greening* (IJEHR desk reject 2026-07-06)
+- Analysis code and aggregate data unchanged; **DOI v1.0.3 remains valid**
+
 ---
 
-*Last updated: 2026-06-28*
+*Last updated: 2026-07-07*
